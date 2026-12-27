@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Careful Cleanup</title><link rel="icon" type="image/svg+xml" href="/static/logo/icon.svg">
+<style>
+@font-face{font-family:"Archivo Black";src:url(/static/archivo-black.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;src:url(/static/space-grotesk.woff2) format("woff2")}
+:root{--grad:linear-gradient(135deg,#0a7c93 0%,#0f8a6e 52%,#0a4a3e 100%);--ink:#0d1b17;--mute:#47605a;--yel:#fde05e;--line:#d5e5df;--head:"Archivo Black","Arial Black",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 18px/1.55 "Space Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit}h1,h2,h3,p,ul{margin:0}
+h1,h2{font-family:var(--head);font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,60px)}h2{font-size:clamp(26px,3.6vw,40px)}h3{font-size:22px;line-height:1.25}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:var(--grad);color:#fff}
+.bar{display:flex;align-items:center;gap:14px;max-width:1080px;margin:auto;padding:12px 24px}
+.logo{display:flex;align-items:center;gap:1px;text-decoration:none;font-weight:700;font-size:21px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.logo img{width:46px;height:46px;display:block}.logo b{display:block}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav a{padding:9px 12px;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;color:#e3f4ee}
+nav a.on{background:#ffffff2e;color:#fff}
+.btn{display:inline-block;border-radius:99px;padding:17px 30px;font:700 18px/1.2 "Space Grotesk",sans-serif;text-decoration:none;text-align:center;border:1.5px solid transparent;cursor:pointer}
+.w{background:#fff;color:#0b4f43}.o{border-color:#ffffff80;color:#fff}.y{background:var(--yel);color:#0b3f36}.g{background:#0f766e;color:#fff}
+.call{margin-left:auto;background:#c81e1e;color:#fff;font-weight:700;font-size:17px;line-height:1.2;padding:10px 16px;border-radius:99px;text-decoration:none;white-space:nowrap}
+header .btn{padding:11px 17px;font-size:15px;white-space:nowrap}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.page{display:none}.page.on{display:block}
+.hero{background:var(--grad);color:#fff;padding:76px 0 84px;text-align:center}
+.hero .sub{color:var(--yel);font-weight:700;font-size:clamp(20px,2.6vw,28px);line-height:1.35;max-width:680px;margin:22px auto 0;text-wrap:balance}
+.hero .txt{max-width:640px;margin:16px auto 0;font-size:20px}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.calm{background:linear-gradient(135deg,#17545f 0%,#1b5a50 55%,#0c3a32 100%)}.calm .sub{color:#e2f1ec;font-weight:500}
+section{padding:72px 0}.tint{background:#f0f8f4}
+.lead{max-width:680px;margin-top:14px;font-size:20px;color:var(--mute)}
+.list{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.list li{padding:15px 0 15px 34px;border-bottom:1px solid var(--line);position:relative}
+.list li:before{content:"✓";position:absolute;left:4px;color:#0f8a6e;font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.steps li{counter-increment:s;border-top:3px solid #0f8a6e;padding-top:14px;font-size:17px;color:var(--mute)}
+.steps li:before{content:counter(s);font-family:var(--head);font-size:26px;color:#0f8a6e;display:block}.steps b{display:block;color:var(--ink);font-size:19px}
+.tbl{overflow-x:auto;margin-top:30px}table{border-collapse:collapse;width:100%;min-width:0}
+th,td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line)}thead th{font-size:16px;color:var(--mute)}td{font-weight:700;font-variant-numeric:tabular-nums}
+.note{margin-top:22px;color:var(--mute);max-width:700px;font-size:17px}
+form{display:grid;gap:16px;max-width:560px;margin-top:28px}label{display:grid;gap:6px;font-weight:700;font-size:16px}
+input,select,textarea{font:400 17px "Space Grotesk",sans-serif;padding:13px 14px;border:1.5px solid #a9c4bb;border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+footer{background:#0a3a31;color:#d5ebe3;padding:38px 0;font-size:16px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.bar{flex-wrap:wrap}.logo{margin-right:auto}nav{order:3;flex:0 0 100%}}
+@media(max-width:720px){.list{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding:52px 0 58px}section{padding:52px 0}.hero .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ask{text-align:center;padding:30px 24px}.ask h1{font-size:clamp(26px,3.6vw,42px)}.ask p{margin-top:8px;font-size:clamp(17px,1.8vw,20px);color:var(--mute)}
+.split{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr repeat(3,auto) 1fr;min-height:calc(100vh - 320px)}
+.half{background:var(--grad);color:#fff;text-decoration:none;padding:52px 24px;display:grid;grid-row:1/-1;grid-template-rows:subgrid;justify-items:center;text-align:center;row-gap:18px}
+.half.b{background:linear-gradient(135deg,#17545f 0%,#1b5a50 55%,#0c3a32 100%)}
+.half svg{width:76px;height:76px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.half h2{font-size:clamp(24px,2.8vw,36px);max-width:15em}.half p{max-width:26em}.half svg{align-self:end}.half .btn{margin-top:10px;width:300px;max-width:100%;align-self:start}
+.half:hover .btn{box-shadow:0 0 0 10px #ffffff26}.half:focus-visible{outline-offset:-8px}
+.next{margin-top:60px}section{scroll-margin-top:130px}[hidden]{display:none!important}
+@media(max-width:720px){.split{grid-template-columns:1fr;grid-template-rows:none;min-height:0}.half{grid-row:auto;grid-template-rows:none;padding:34px 22px;row-gap:12px}.half svg{width:54px;height:54px}.ask{padding:24px 18px}}
+@media(max-width:720px){.bar{gap:8px;padding:9px 24px}.logo{font-size:19px;gap:1px}.logo img{width:42px;height:42px}header .btn{font-size:14px;padding:10px 14px}section{scroll-margin-top:90px}}
+.ask-hero{padding:44px 0 56px}.ask-hero h1{font-size:clamp(28px,4.2vw,46px)}.ask-hero .sub{margin-top:12px;font-size:clamp(18px,2.2vw,23px)}
+.quiz{background:#fff;color:var(--ink);border-radius:24px;max-width:600px;margin:28px auto 0;padding:24px;text-align:left}
+.qtop{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:700;font-size:16px;color:var(--mute)}
+.back{border:0;background:none;font:700 16px "Space Grotesk",sans-serif;color:#0f766e;padding:11px 12px 11px 0;cursor:pointer}
+.track{height:12px;border-radius:9px;background:#dcece5;overflow:hidden;margin:4px 0 24px}.track i{display:block;height:100%;background:#22c55e;border-radius:9px;transition:width .35s ease-out}
+.quiz h2{font-size:26px;outline:0}.opts{display:grid;gap:11px;margin-top:18px}
+.opt{font:700 19px/1.3 "Space Grotesk",sans-serif;text-align:left;padding:18px 20px;border:2px solid #b9d5cb;border-radius:16px;background:#fff;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:#0f766e;background:#f0f8f4}.opt.sel{border-color:#0f766e;background:#e3f4ec}
+.quiz form{margin-top:18px}.quiz input{font-size:20px;padding:16px}.err{color:#b42318;font-weight:700;font-size:16px}.err:empty{display:none}
+.quiz :focus-visible{outline-color:#0f766e}.safe{background:#fff6cf;border-radius:16px;padding:18px 20px;margin-bottom:44px}
+@media(max-width:720px){.ask-hero{padding:28px 0 36px}.quiz{padding:16px 18px 22px;margin-top:20px}.quiz h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+.quiet{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:16px;background:#e3f4ec;color:#0b4f43;font:700 19px "Space Grotesk",sans-serif;cursor:pointer}
+.quiet:hover{background:#d3ecdf}.duo{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:11px;margin-top:16px}.duo .quiet{margin:0;padding:16px 8px;line-height:1.3;text-align:center;text-decoration:none}.quiz .btn{padding:20px;font-size:20px}
+@media(max-width:480px){.bar{padding-left:16px;padding-right:16px}.call{font-size:14px;padding:6px 14px;border-radius:99px;text-align:center}.call span{display:block}}
+.page{scroll-margin-top:300px}
+/* positive palette: bright colors, dark lettering */
+/* one gradient, always left to right and full width, so every band lines up */
+:root{--deep:#07443c;--grad:linear-gradient(90deg,#8ccfff 0%,#7be4e0 50%,#9df0bd 100%)}
+header,.ask,.split,.hero,.hero.calm,footer{background:var(--grad);color:var(--ink)}.logo{color:var(--deep)}
+nav a{color:var(--deep)}nav a.on{background:#ffffffa6;color:var(--deep)}
+.ask{padding-top:20px;padding-bottom:36px}.ask p{color:#21514a}
+.half,.half.b{background:none;color:var(--ink)}
+.half svg{stroke:var(--deep)}.half .w{background:#0f6f86;color:#fff}.hero .sub,.calm .sub{color:var(--deep)}
+.half:hover .btn{box-shadow:0 0 0 10px #ffffff66}.half:focus-visible,header :focus-visible{outline-color:var(--deep)}
+.steps li{border-color:#2bcfa4}.safe{background:#ffef9e}.tint{background:#e6fbf3}
+@media(max-width:720px){.ask{padding-top:14px;padding-bottom:24px}}
+.about{background:#e6fbf3}.about .lead{text-wrap:balance}.about .lead a{color:var(--deep);font-weight:700}#home-about{background:none;padding:34px 0 64px;text-align:center}#home-about .lead{margin-left:auto;margin-right:auto;color:#21514a}
+.vals{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;color:var(--mute);font-size:17px}#home-about .vals{color:#21514a}.vals b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+@media(min-width:721px) and (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+.fast{text-wrap:balance}.fast b{color:var(--ink)}
+.steps span,.vals span{display:block;text-wrap:balance}
+@media(max-width:900px){.vals{grid-template-columns:1fr;gap:20px}}@media(max-width:720px){ #home-about{padding:16px 0 44px}}
+/* the two choices glow slowly, together; still for anyone who has motion turned off */
+body:has(#home.on){background:var(--grad)}.ask,.split,.hero{margin-top:-1px}
+.split{padding:0 28px 28px;column-gap:28px}.ask{padding-bottom:30px}
+.half,.half.b{position:relative;isolation:isolate;border-radius:30px;background:#ffffff26}.half p{text-wrap:balance}
+.half:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;background:#ffffff1a;box-shadow:0 0 16px 4px #fff;opacity:.1;animation:glow 1.6s ease-in-out infinite alternate}
+.half:hover:before,.half:focus-visible:before{animation:none;opacity:1}
+@keyframes glow{to{opacity:1}}
+@media(max-width:720px){.split{padding:0 16px 22px;row-gap:22px;grid-template-columns:minmax(0,1fr)}.half{padding:34px 14px}.half h2{font-size:21px}.ask{padding-bottom:22px}.half:before{box-shadow:0 0 13px 3px #fff}}
+@media(prefers-reduced-motion:reduce){.half:before{animation:none;opacity:.6}}
+.duo a.quiet{background:#c81e1e;color:#fff}.duo a.quiet:hover{background:#a81616}
+@media(max-width:480px){nav{gap:0;justify-content:space-between}nav a{padding:9px 8px;font-size:14px}}
+@media(max-width:480px){.duo .quiet{font-size:16px;padding:18px 4px;white-space:nowrap}}
+</style></head><body>
+<header><div class="bar">
+<a class="logo" href="#home"><img src="/static/logo/mark.svg" alt=""><span><b>Careful</b> <b>Cleanup</b> </span></a>
+<nav aria-label="Pages"></nav><a class="call" href="tel:8578008309">857-800-8309</a></div></header>
+
+
+<main>
+<div class="page" id="home"><div class="ask"><h1>What do you need cleaned?</h1><p>Serving Greater Boston and Southern New Hampshire</p></div><div class="split">
+<a class="half" href="#sewage"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30L32 10l24 20M14 26v28h36V26"/><path d="M14 44c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/></svg><h2>Indoor Sewage<br>Cleanup</h2><p>Backed-up drains, toilets and basements. We'll take the mess off your hands.</p><span class="btn y">Choose Sewage Cleanup</span></a>
+<a class="half b" href="#trauma"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54S8 41 8 23a12 12 0 0 1 24-2 12 12 0 0 1 24 2c0 18-24 31-24 31z"/></svg><h2>Blood, Death, Suicide &amp;<br>Crime Scene Cleanup</h2><p>Gentle, private help, so you don't have to do this alone.</p><span class="btn w">Choose Trauma Cleanup</span></a>
+</div><section class="about" id="home-about"><div class="wrap"><h2>About us</h2><p class="lead">We also own a successful septic pumping business, <a href="https://www.callwastewarriors.com" target="_blank" rel="noopener">Waste Warriors</a>. Our customers kept needing help with cleanup inside the home, so we started Careful Cleanup.</p><p class="lead">We're based in Boston, and when you reach out, you hear from the owner.</p><ul class="vals"><li><b>We listen first</b><span>Share only what you like. We'll explain every step.</span></li><li><b>We respect your privacy</b><span>What happened stays between you and us.</span></li><li><b>We're upfront about cost</b><span>You get a written estimate. We ask before going past it.</span></li></ul></div></section></div>
+<div class="page" id="sewage">
+<div class="hero ask-hero"><div class="wrap"><h1>Indoor Sewage Cleanup</h1><p class="sub">We're opening soon.</p><div class="quiz" data-path="sewage"></div></div></div>
+<section id="sewage-what"><div class="wrap"><p class="safe"><b>If you have a backup now:</b> stop using water in the house, keep children and pets away, and stay clear of outlets in the wet area.</p><h2>What we do</h2><ul class="list"><li>Remove sewage and standing water</li><li>Take out soaked carpet and padding</li><li>Cut out drywall that can't be saved</li><li>Clean and disinfect hard surfaces</li><li>Dry the space with professional equipment</li><li>Check moisture before we finish</li></ul><p class="note">We don't do the rebuild or the plumbing repair. If your septic tank caused the backup, it also needs to be pumped, which is billed separately.</p></div></section>
+<section class="tint"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><b>We talk first</b><span>Share only what you're comfortable sharing.</span></li><li><b>We send you a link</b><span>See your estimate, then pay your deposit.</span></li><li><b>We do the cleanup</b><span>We ask before going past the estimate.</span></li><li><b>We send your report</b><span>Photos and a bill, ready for insurance.</span></li></ol></div></section>
+<section id="sewage-price"><div class="wrap"><h2>One rate for the whole crew</h2><p class="lead">Two people, one hourly price. Never per person.</p><p class="lead fast"><b>We come prepared and work efficiently.</b> We won't waste your time or your money.</p><div class="tbl"><table><tbody><tr><th scope="row">Two-person crew</th><td>$250 an hour</td></tr><tr><th scope="row">Deposit (first 3 hours)</th><td>$750</td></tr><tr><th scope="row">After 3 hours</th><td>$250 an hour</td></tr></tbody></table></div><p class="note">Drying equipment, supplies and disposal are extra and listed in your written estimate. Anything beyond the first 3 hours is charged to the card on your order, and we ask before going past the estimate.</p><p class="note">Some insurance policies cover this work and some don't. Ask your insurance company before we begin.</p></div></section>
+<section class="about" id="sewage-about"><div class="wrap"><h2>About us</h2><p class="lead">We also own a successful septic pumping business, <a href="https://www.callwastewarriors.com" target="_blank" rel="noopener">Waste Warriors</a>. Our customers kept needing help with cleanup inside the home, so we started Careful Cleanup.</p><p class="lead">We're based in Boston, and when you reach out, you hear from the owner.</p><ul class="vals"><li><b>We listen first</b><span>Share only what you like. We'll explain every step.</span></li><li><b>We respect your privacy</b><span>What happened stays between you and us.</span></li><li><b>We're upfront about cost</b><span>You get a written estimate. We ask before going past it.</span></li></ul></div></section>
+</div>
+<div class="page" id="trauma">
+<div class="hero ask-hero calm"><div class="wrap"><h1>First of all, we are sorry that you need us.</h1><p class="sub">We're opening soon, and we aren't taking jobs yet.</p><div class="quiz" data-path="trauma"></div></div></div>
+<section id="trauma-what"><div class="wrap"><h2>When we can help</h2><ul class="list"><li>After a suicide</li><li>After an unattended death</li><li>After a homicide or assault</li><li>Blood from an accident or injury</li></ul><h2 class="next">What to expect</h2><ul class="list"><li>An unmarked vehicle</li><li>One person to talk to from start to finish</li><li>Personal belongings set aside for you to decide on</li><li>Affected materials removed and the area disinfected</li></ul><p class="note">If police are involved, they need to release the scene before we can begin.</p><p class="note"><b>If you need someone to talk to, call or text 988 at any hour.</b> It's free and confidential.</p></div></section>
+<section class="tint"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><b>We talk first</b><span>Share only what you're comfortable sharing.</span></li><li><b>We send you a link</b><span>See your estimate, then pay your deposit.</span></li><li><b>We do the cleanup</b><span>We ask before going past the estimate.</span></li><li><b>We send your report</b><span>Photos and a bill, ready for insurance.</span></li></ol></div></section>
+<section id="trauma-price"><div class="wrap"><h2>One rate for the whole crew</h2><p class="lead">Two people, one hourly price. Never per person.</p><p class="lead fast"><b>We come prepared and work efficiently.</b> We won't waste your time or your money.</p><div class="tbl"><table><tbody><tr><th scope="row">Two-person crew</th><td>$400 an hour</td></tr><tr><th scope="row">Deposit (first 3 hours)</th><td>$1,200</td></tr><tr><th scope="row">After 3 hours</th><td>$400 an hour</td></tr></tbody></table></div><p class="note">Supplies, equipment and disposal are extra and listed in your written estimate. Anything beyond the first 3 hours is charged to the card on your order, and we ask before going past the estimate.</p><p class="note">Some insurance policies cover this work and some don't. Ask your insurance company before we begin.</p></div></section>
+<section class="about" id="trauma-about"><div class="wrap"><h2>About us</h2><p class="lead">We already ran a local home service business, and we saw how much families needed help with cleanup inside the home. So we started Careful Cleanup.</p><p class="lead">We're based in Boston, and when you reach out, you hear from the owner.</p><ul class="vals"><li><b>We listen first</b><span>Share only what you like. We'll explain every step.</span></li><li><b>We respect your privacy</b><span>What happened stays between you and us.</span></li><li><b>We're upfront about cost</b><span>You get a written estimate. We ask before going past it.</span></li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><span><b>Careful Cleanup</b><br>50 Hood Park Drive, Boston, MA 02129<br><a href="tel:8578008309">857-800-8309</a><br><a href="mailto:help@carefulcleanup.com">help@carefulcleanup.com</a></span><span>Serving Greater Boston and Southern New Hampshire<br><a href="/policies">Refunds and cancellations</a></span></div></footer>
+<script>
+var pages=[].slice.call(document.querySelectorAll('.page')),nav=document.querySelector('nav'),now='';
+var menu={sewage:[['',"Contact"],['-what','What We Do'],['-price','Pricing'],['-about','About']],trauma:[['',"Contact"],['-what','How We Help'],['-price','Pricing'],['-about','About']]};
+var ask={
+sewage:['Where is it?',['Basement','Bathroom','Somewhere else']],
+trauma:['What happened?',['A suicide','Someone passed away','A crime','An injury',"I'd rather not say"]]};
+var state={},OPEN=false;
+function soon(box){box.appendChild(el('h2','','Have a question?'));box.appendChild(el('p','note',"We aren't taking jobs yet. Call or email us, and our owner will get back to you."));
+var d=el('div','duo'),c=document.querySelector('.call'),m=el('a','quiet','Email Us');m.href='mailto:'+"help@carefulcleanup.com";m.style.cssText='background:#e3f4ec;color:#0b4f43';d.appendChild(m);if(c){var a=el('a','quiet','Call Us');a.href=c.getAttribute('href');d.appendChild(a)}box.appendChild(d)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function field(f,label,name,type,auto,val){var l=el('label','',label),i=el('input');i.name=name;i.type=type;i.autocomplete=auto;i.value=val||'';l.appendChild(i);f.appendChild(l);return i}
+// screens: 0 = one tap, 1 = address (can be skipped), 2 = phone number, 3 = done. "Call Me Please" goes straight to 2.
+function draw(id,focus){var box=document.querySelector('[data-path='+id+']'),st=state[id],n=st.n;box.textContent='';if(!OPEN){soon(box);return}
+function go(to){st.trail.push(n);st.n=to;draw(id,true)}
+function quiet(text,to){var b=el('button','quiet',text);b.type='button';b.onclick=function(){go(to)};var d=el('div','duo'),c=document.querySelector('.call');d.appendChild(b);if(c){var a=el('a','quiet','Call Us Now');a.href=c.getAttribute('href');d.appendChild(a)}box.appendChild(d)}
+var top=el('div','qtop');if(n&&n<3){var b=el('button','back','\u2190 Back');b.type='button';b.onclick=function(){st.n=st.trail.pop()||0;draw(id,true)};top.appendChild(b)}
+top.appendChild(el('span','',n===3?'All done':'Step '+(n+1)+' of 3'));box.appendChild(top);
+var tr=el('div','track'),i=el('i'),pos=[20,50,80,100][n];tr.setAttribute('aria-hidden','true');i.style.width=(st.was||0)+'%';tr.appendChild(i);box.appendChild(tr);i.offsetWidth;i.style.width=pos+'%';st.was=pos;
+var h=el('h2','',[ask[id][0],"What's the address?",'What number should we call?','Thank you.'][n]);h.tabIndex=-1;box.appendChild(h);
+if(n===0){var o=el('div','opts');ask[id][1].forEach(function(x){var b=el('button','opt'+(st.what===x?' sel':''),x);b.type='button';b.onclick=function(){st.what=x;go(1)};o.appendChild(b)});box.appendChild(o);quiet('Call Me Please',2)}
+else if(n===3)box.appendChild(el('p','note','Our owner will call you at '+st.phone+'.'));
+else{var f=el('form'),err=el('p','err'),bt=el('button','btn g',n===1?'Next':'Call Me'),A,N,S;f.noValidate=true;err.setAttribute('role','alert');
+if(n===1){S=field(f,'Street address','address','text','address-line1',st.address);A=field(f,'Town','town','text','address-level2',st.town)}else{A=field(f,'Phone number','phone','tel','tel',st.phone);N=field(f,'First name (optional)','name','text','given-name',st.name)}
+f.appendChild(err);f.appendChild(bt);
+f.onsubmit=function(e){e.preventDefault();if(n===1){st.address=S.value.trim();st.town=A.value.trim();return go(2)}
+if(A.value.replace(/\D/g,'').length<10){err.textContent='Please check the phone number.';A.focus();return}
+st.phone=A.value.trim();st.name=N.value.trim();bt.disabled=true;err.textContent='';
+fetch('/request',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF':""},body:JSON.stringify({kind:id,what:st.what,address:st.address,town:st.town,name:st.name,phone:st.phone})})
+.then(function(r){return r.json()}).then(function(j){if(j.ok)go(3);else{bt.disabled=false;err.textContent=j.message}})
+.catch(function(){bt.disabled=false;err.textContent='That did not go through. Please try again.'})};box.appendChild(f);if(n===1)quiet('Call Me Please',2)}
+if(focus)h.focus({preventScroll:true})}
+function fresh(){state={sewage:{n:0,trail:[]},trauma:{n:0,trail:[]}};draw('sewage');draw('trauma')}
+function show(){var h=location.hash.slice(1),id=h.split('-')[0];if(!menu[id]){id='home';fresh()}
+pages.forEach(function(p){p.classList.toggle('on',p.id===id)});nav.hidden=id==='home';
+if(id!=='home'){nav.innerHTML=menu[id].map(function(m){return '<a href="#'+id+m[0]+'"'+(h===id+m[0]?' class="on"':'')+'>'+m[1]+'</a>'}).join('')}
+var t=document.getElementById(h);if(t&&h!==id)t.scrollIntoView({behavior:now===id?'smooth':'instant'});else scrollTo({top:0,behavior:'instant'});now=id}
+fresh();addEventListener('hashchange',show);show();
+</script></body></html>
