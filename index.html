@@ -101,6 +101,9 @@ body:has(#home.on){background:var(--grad)}.ask,.split,.hero{margin-top:-1px}
 .duo a.quiet{background:#c81e1e;color:#fff}.duo a.quiet:hover{background:#a81616}
 @media(max-width:480px){nav{gap:0;justify-content:space-between}nav a{padding:9px 8px;font-size:14px}}
 @media(max-width:480px){.duo .quiet{font-size:16px;padding:18px 4px;white-space:nowrap}}
+footer{color:var(--deep)}footer .wrap{align-items:start}footer .wrap>div{display:grid;gap:8px;line-height:1.4}footer .wrap>div+div{text-align:right;justify-items:end}
+footer b{color:var(--ink)}footer span{text-wrap:balance}footer a{text-decoration:none;font-weight:700}footer a:hover{text-decoration:underline}
+@media(max-width:720px){footer .wrap{display:grid;gap:16px}footer .wrap>div,footer .wrap>div+div{text-align:center;justify-items:center}footer a{padding:4px 0}}
 </style></head><body>
 <header><div class="bar">
 <a class="logo" href="#home"><img src="/static/logo/mark.svg" alt=""><span><b>Careful</b> <b>Cleanup</b> </span></a>
@@ -127,7 +130,8 @@ body:has(#home.on){background:var(--grad)}.ask,.split,.hero{margin-top:-1px}
 <section class="about" id="trauma-about"><div class="wrap"><h2>About us</h2><p class="lead">We already ran a local home service business, and we saw how much families needed help with cleanup inside the home. So we started Careful Cleanup.</p><p class="lead">We're based in Boston, and when you reach out, you hear from the owner.</p><ul class="vals"><li><b>We listen first</b><span>Share only what you like. We'll explain every step.</span></li><li><b>We respect your privacy</b><span>What happened stays between you and us.</span></li><li><b>We're upfront about cost</b><span>You get a written estimate. We ask before going past it.</span></li></ul></div></section>
 </div>
 </main>
-<footer><div class="wrap"><span><b>Careful Cleanup</b><br>50 Hood Park Drive, Boston, MA 02129<br><a href="tel:8578008309">857-800-8309</a><br><a href="mailto:help@carefulcleanup.com">help@carefulcleanup.com</a></span><span>Serving Greater Boston and Southern New Hampshire<br><a href="/policies">Refunds and cancellations</a></span></div></footer>
+<footer><div class="wrap"><div><b>Careful Cleanup</b><span>50 Hood Park Drive, Boston, MA 02129</span><span>Serving Greater Boston and Southern New Hampshire</span></div>
+<div><a href="tel:8578008309">857-800-8309</a><a href="mailto:help@carefulcleanup.com">help@carefulcleanup.com</a><a href="/policies">Refunds and Cancellations</a></div></div></footer>
 <script>
 var pages=[].slice.call(document.querySelectorAll('.page')),nav=document.querySelector('nav'),now='';
 var menu={sewage:[['',"Contact"],['-what','What We Do'],['-price','Pricing'],['-about','About']],trauma:[['',"Contact"],['-what','How We Help'],['-price','Pricing'],['-about','About']]};
